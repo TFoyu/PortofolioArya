@@ -1,0 +1,944 @@
+<html class="dark scroll-smooth" lang="en"><head></head><body class="antialiased min-h-screen relative">```html
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RENAISSANCE_PROTOCOL | Full Stack AI Architect</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#2a2a2a",
+                        "tertiary-container": "#929090",
+                        "secondary-container": "#454747",
+                        "inverse-primary": "#bf0024",
+                        "on-tertiary": "#313030",
+                        "outline": "#b08784",
+                        "secondary": "#c6c6c7",
+                        "secondary-fixed": "#e2e2e2",
+                        "on-secondary-fixed-variant": "#454747",
+                        "on-error-container": "#ffdad6",
+                        "background": "#131313",
+                        "on-background": "#e5e2e1",
+                        "error-container": "#93000a",
+                        "on-primary-container": "#5c000b",
+                        "tertiary": "#c8c6c5",
+                        "surface-bright": "#3a3939",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "inverse-surface": "#e5e2e1",
+                        "surface-dim": "#131313",
+                        "surface-variant": "#353534",
+                        "outline-variant": "#5f3e3d",
+                        "on-tertiary-container": "#2a2a29",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-secondary-container": "#b4b5b5",
+                        "on-surface-variant": "#e9bcb9",
+                        "surface": "#131313",
+                        "surface-container": "#201f1f",
+                        "surface-container-low": "#1c1b1b",
+                        "tertiary-fixed": "#e5e2e1",
+                        "inverse-on-surface": "#313030",
+                        "primary-fixed": "#ffdad8",
+                        "primary-fixed-dim": "#ffb3af",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "on-tertiary-fixed-variant": "#474646",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "on-secondary": "#2f3131",
+                        "on-primary-fixed-variant": "#930019",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "surface-container-highest": "#353534",
+                        "error": "#ffb4ab",
+                        "surface-tint": "#ffb3af",
+                        "primary-container": "#ff5357",
+                        "on-primary-fixed": "#410006",
+                        "primary": "#ffb3af",
+                        "on-primary": "#68000e",
+                        "on-surface": "#e5e2e1",
+                        "on-error": "#690005",
+                        "cyber-black": "#050505",
+                        "cyber-card": "#121212",
+                        "cyber-red": "#FF0033"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px",
+                        "cyber": "24px"
+                    },
+                    "spacing": {
+                        "margin-sm": "16px",
+                        "margin-md": "40px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "unit": "8px",
+                        "margin-lg": "80px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["JetBrains Mono"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "500" }],
+                        "label-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-xl": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+                        "headline-md": ["24px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "headline-lg": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        * {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: #050505;
+            color: #e5e2e1;
+            overflow-x: hidden;
+        }
+        
+        /* Glassmorphism Utilities */
+        .glass-panel {
+            background: rgba(18, 18, 18, 0.35);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .glass-overlay {
+            background: rgba(255, 255, 255, 0.01);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Cyberpunk Accents */
+        .cyber-corner {
+            position: relative;
+        }
+        .cyber-corner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 2px;
+            height: 10px;
+            background-color: #FF0033;
+            border-top-left-radius: 24px;
+        }
+
+        /* Scanline Hover Effect */
+        .scanline-hover {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .scanline-hover::after {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #FF0033, transparent);
+            box-shadow: 0 0 20px #FF0033, 0 0 40px #FF0033;
+            transition: top 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+        }
+        .scanline-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(255, 0, 51, 0.3);
+        }
+        .scanline-hover:hover::after {
+            top: 100%;
+            opacity: 1;
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Stagger animation delay */
+        .reveal:nth-child(1) { transition-delay: 0.1s; }
+        .reveal:nth-child(2) { transition-delay: 0.2s; }
+        .reveal:nth-child(3) { transition-delay: 0.3s; }
+
+        /* Button Hover & Click Effects */
+        button, a.btn {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        button::before, a.btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 0, 51, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        button:hover::before, a.btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        button:active, a.btn:active {
+            transform: scale(0.95);
+        }
+        
+        button:hover, a.btn:hover {
+            box-shadow: 0 0 30px rgba(255, 0, 51, 0.6);
+        }
+
+        /* Card Lift Effect */
+        .card-lift {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-lift:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(255, 0, 51, 0.4);
+        }
+
+        /* Form Input Animations */
+        input, textarea {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        input:focus, textarea:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(255, 0, 51, 0.3), inset 0 0 10px rgba(255, 0, 51, 0.1);
+        }
+
+        /* Image Loading Animation */
+        img {
+            opacity: 0;
+            animation: fadeInImage 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+        
+        @keyframes fadeInImage {
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Glow Effect on Hover */
+        .glow-red:hover {
+            box-shadow: 0 0 25px rgba(255, 0, 51, 0.6), 0 0 50px rgba(255, 0, 51, 0.3);
+            border-color: rgba(255, 0, 51, 0.8);
+        }
+
+        /* Nav Link Active State */
+        nav a.active {
+            color: #FF0033;
+            text-shadow: 0 0 15px rgba(255, 0, 51, 0.8);
+        }
+
+        /* Smooth Skill Bar Animation */
+        .skill-bar {
+            width: 0;
+            transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .skill-bar.animate {
+            width: var(--skill-width);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #353534;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF0033;
+        }
+
+        /* Optimize for 60 FPS */
+        .glass-panel, .scanline-hover, .card-lift, button, a {
+            will-change: transform;
+            backface-visibility: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Ripple Effect */
+        .ripple-effect {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 0, 51, 0.5);
+            animation: ripple-animation 0.6s ease-out;
+            pointer-events: none;
+        }
+
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* Nav Transition */
+        nav {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Skill Card Stagger */
+        .skill-card:nth-child(1) { transition-delay: 0.1s; }
+        .skill-card:nth-child(2) { transition-delay: 0.2s; }
+        .skill-card:nth-child(3) { transition-delay: 0.3s; }
+
+        /* Scroll to Top Button Animation */
+        #scrollToTop {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(255, 0, 51, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 35px rgba(255, 0, 51, 0.8);
+            }
+        }
+
+        #scrollToTop:hover {
+            animation: none;
+        }
+
+        /* Mobile Menu Animations */
+        #mobileMenu {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        #mobileMenu.translate-x-0 {
+            transform: translateX(0);
+        }
+
+        .mobile-nav-link {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mobile-nav-link::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 0;
+            background: #FF0033;
+            transition: height 0.3s ease;
+        }
+
+        .mobile-nav-link:hover::before,
+        .mobile-nav-link.active::before {
+            height: 100%;
+        }
+
+        /* Mobile Menu - Only show on mobile */
+        @media (min-width: 768px) {
+            #mobileMenu {
+                display: none !important;
+            }
+            #mobileMenuToggle {
+                display: none !important;
+            }
+        }
+
+        @media (max-width: 767px) {
+            #mobileMenu {
+                /* Visible only when triggered by JS */
+            }
+        }
+    </style>
+
+<!-- Fixed Shader Background -->
+<div class="fixed inset-0 z-[-1] pointer-events-none">
+
+</div>
+
+<!-- Scroll to Top Button -->
+<button id="scrollToTop" class="fixed bottom-8 right-8 w-12 h-12 bg-cyber-red text-white rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300 hover:shadow-[0_0_30px_rgba(255,0,51,0.8)] hover:scale-110 active:scale-95 z-50 flex items-center justify-center" aria-label="Scroll to top">
+    <span class="material-symbols-outlined">arrow_upward</span>
+</button>
+
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 border-b border-white/5 bg-surface/40 backdrop-blur-xl backdrop-blur-20px bg-surface-container-low/30 shadow-[0_0_20px_rgba(255,179,175,0.1)]">
+<div class="flex justify-between items-center w-full px-margin-lg max-w-container-max mx-auto h-20 md:px-margin-md sm:px-margin-sm">
+<div class="text-headline-md font-headline-md font-black text-primary tracking-tighter">
+                Tah Foyu.
+            </div>
+
+<!-- Mobile Menu Toggle Button - Priority Position -->
+<button id="mobileMenuToggle" class="md:hidden text-primary hover:text-cyber-red transition-colors z-[60] relative p-2" type="button">
+<span class="material-symbols-outlined text-3xl">menu</span>
+</button>
+
+<div class="hidden md:flex space-x-8 items-center">
+<a class="nav-link font-label-md text-label-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-all duration-300 hover:bg-primary/10 px-3 py-2 rounded-DEFAULT glow-red" href="#beranda">BERANDA</a>
+<a class="nav-link font-label-md text-label-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-all duration-300 hover:bg-primary/10 px-3 py-2 rounded-DEFAULT glow-red" href="#tentang">TENTANG</a>
+<a class="nav-link font-label-md text-label-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-all duration-300 hover:bg-primary/10 px-3 py-2 rounded-DEFAULT glow-red" href="#keahlian">KEAHLIAN</a>
+<a class="nav-link font-label-md text-label-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-all duration-300 hover:bg-primary/10 px-3 py-2 rounded-DEFAULT glow-red" href="#proyek">PROYEK</a>
+<a class="nav-link font-label-md text-label-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-all duration-300 hover:bg-primary/10 px-3 py-2 rounded-DEFAULT glow-red" href="#pengalaman">PENGALAMAN</a>
+<a class="nav-link font-label-md text-label-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-all duration-300 hover:bg-primary/10 px-3 py-2 rounded-DEFAULT glow-red" href="#upcoming">UPCOMING</a>
+<a class="nav-link font-label-md text-label-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-all duration-300 hover:bg-primary/10 px-3 py-2 rounded-DEFAULT glow-red" href="#kontak">KONTAK</a>
+</div>
+<a href="#" download class="hidden md:block font-label-md text-label-md uppercase tracking-widest text-primary hover:bg-primary/10 transition-all duration-300 px-4 py-2 border border-primary/30 rounded-DEFAULT glow-red">
+                UNDUH CV
+            </a>
+</div>
+</nav>
+
+<!-- Mobile Menu Overlay -->
+<div id="mobileMenu" class="fixed inset-0 bg-black/95 backdrop-blur-lg z-[55] opacity-0 pointer-events-none transition-all duration-300 ease-in-out" style="transform: translateX(100%);">
+<div class="flex flex-col h-full">
+<!-- Mobile Menu Header -->
+<div class="flex justify-between items-center px-margin-sm py-6 border-b border-white/10">
+<div class="text-headline-md font-headline-md font-black text-primary tracking-tighter">
+                    VOID_ACADEMY
+                </div>
+<button id="mobileMenuClose" class="text-primary hover:text-cyber-red transition-colors">
+<span class="material-symbols-outlined text-3xl">close</span>
+</button>
+</div>
+
+<!-- Mobile Menu Links -->
+<nav class="flex flex-col p-margin-sm space-y-4 overflow-y-auto">
+<a class="mobile-nav-link font-label-md text-label-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-all duration-300 py-4 px-4 rounded-lg hover:bg-primary/10 border-l-4 border-transparent hover:border-cyber-red" href="#beranda">BERANDA</a>
+<a class="mobile-nav-link font-label-md text-label-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-all duration-300 py-4 px-4 rounded-lg hover:bg-primary/10 border-l-4 border-transparent hover:border-cyber-red" href="#tentang">TENTANG</a>
+<a class="mobile-nav-link font-label-md text-label-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-all duration-300 py-4 px-4 rounded-lg hover:bg-primary/10 border-l-4 border-transparent hover:border-cyber-red" href="#keahlian">KEAHLIAN</a>
+<a class="mobile-nav-link font-label-md text-label-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-all duration-300 py-4 px-4 rounded-lg hover:bg-primary/10 border-l-4 border-transparent hover:border-cyber-red" href="#proyek">PROYEK</a>
+<a class="mobile-nav-link font-label-md text-label-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-all duration-300 py-4 px-4 rounded-lg hover:bg-primary/10 border-l-4 border-transparent hover:border-cyber-red" href="#pengalaman">PENGALAMAN</a>
+<a class="mobile-nav-link font-label-md text-label-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-all duration-300 py-4 px-4 rounded-lg hover:bg-primary/10 border-l-4 border-transparent hover:border-cyber-red" href="#upcoming">UPCOMING</a>
+<a class="mobile-nav-link font-label-md text-label-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-all duration-300 py-4 px-4 rounded-lg hover:bg-primary/10 border-l-4 border-transparent hover:border-cyber-red" href="#kontak">KONTAK</a>
+
+<div class="pt-6 mt-6 border-t border-white/10">
+<a href="#" download class="btn block text-center font-label-md text-label-md uppercase tracking-widest text-primary bg-primary/10 transition-all duration-300 py-4 px-6 border border-primary/30 rounded-lg glow-red hover:bg-cyber-red hover:text-white">
+                        UNDUH CV
+                    </a>
+</div>
+</nav>
+</div>
+</div>
+<!-- Main Content -->
+<main class="pt-32 pb-24 px-margin-lg max-w-container-max mx-auto md:px-margin-md sm:px-margin-sm space-y-margin-lg">
+<!-- 1. Hero Section / Beranda -->
+<section class="min-h-[80vh] flex flex-col md:flex-row items-center justify-center gap-margin-md reveal active" id="beranda">
+<div class="flex-1 space-y-6 z-10 text-center md:text-left">
+<div class="inline-block px-3 py-1 border border-white/10 rounded-full bg-white/5 font-label-sm text-label-sm text-tertiary tracking-widest mb-4">
+                    [ SISTEM_AKTIF ]
+                </div>
+<h1 class="font-headline-xl text-headline-xl md:text-[80px] leading-none text-white drop-shadow-[0_0_15px_rgba(255,0,51,0.3)]">
+                    ARYAPUTRA_<br/><span class="text-cyber-red">SANTOSO</span>
+</h1>
+<p class="font-body-lg text-body-lg text-secondary max-w-xl mx-auto md:mx-0">
+                    Arsitek AI Full Stack yang membangun jembatan antara intuisi manusia dan presisi mesin. Spesialisasi dalam kecerdasan terdesentralisasi dan antarmuka neural yang imersif.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4 pt-6 justify-center md:justify-start">
+<a href="#kontak" class="btn bg-cyber-red text-white font-label-md text-label-md px-8 py-4 rounded-cyber text-center block">
+                        HUBUNGI SAYA
+                    </a>
+<a href="#" download class="btn bg-transparent border border-white text-white font-label-md text-label-md px-8 py-4 rounded-cyber hover:border-cyber-red hover:text-cyber-red text-center block glow-red">
+                        UNDUH CV
+                    </a>
+</div>
+</div>
+<div class="flex-1 flex justify-center relative z-10">
+<div class="relative w-72 h-72 md:w-96 md:h-96 rounded-full p-2 border border-white/10 glass-panel shadow-[0_0_40px_rgba(255,0,51,0.15)]">
+<img alt="Profile of RENAISSANCE_PROTOCOL" class="w-full h-full object-cover rounded-full grayscale hover:grayscale-0 transition-all duration-500" src="Profil.png"/>
+<!-- Decorative HUD elements -->
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-1 h-4 bg-cyber-red"></div>
+<div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-4 bg-cyber-red"></div>
+<div class="absolute left-0 top-1/2 -translate-y-1/2 w-4 h-1 bg-cyber-red"></div>
+<div class="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-1 bg-cyber-red"></div>
+</div>
+</div>
+</section>
+<!-- 2. Tentang Saya / About Me -->
+<section class="reveal relative py-margin-md" id="tentang">
+<div class="glass-panel rounded-cyber p-10 md:p-16 cyber-corner relative overflow-hidden card-lift">
+<div class="absolute top-0 right-0 p-6 opacity-20 pointer-events-none">
+<span class="material-symbols-outlined text-6xl text-white">memory</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-white mb-2">TENTANG SAYA</h2>
+<div class="w-12 h-1 bg-cyber-red mb-8"></div>
+<div class="grid md:grid-cols-2 gap-10">
+<div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+                            Saya adalah arsitek realitas digital. Pekerjaan saya menjembatani kesenjangan antara kekuatan komputasi mentah dan pengalaman manusia yang elegan. Lahir di terminal, dibentuk oleh kehampaan.
+                        </p>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                            Saat ini berfokus membangun generasi berikutnya dari sistem kecerdasan terdesentralisasi di Universitas Maritim Raja Ali Haji, menerapkan aset yang mendefinisikan ulang paradigma interaksi manusia-komputer.
+                        </p>
+</div>
+<div class="glass-overlay rounded-xl p-6 font-label-sm text-label-sm text-tertiary font-mono">
+<div class="mb-2"><span class="text-cyber-red">&gt;</span> STATUS: <span class="text-white">OPTIMAL</span></div>
+<div class="mb-2"><span class="text-cyber-red">&gt;</span> LOKASI: <span class="text-white">SEKTOR NEO-KYOTO</span></div>
+<div class="mb-2"><span class="text-cyber-red">&gt;</span> DIREKTIF: <span class="text-white">BANGUN_MASA_DEPAN</span></div>
+<div class="mt-4 pt-4 border-t border-white/10 animate-pulse">
+                            [ MENUNGGU_INPUT ]_
+                        </div>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. Keahlian / Skills -->
+<section class="reveal py-margin-md" id="keahlian">
+<h2 class="font-headline-md text-headline-md text-white mb-2">KEAHLIAN</h2>
+<div class="w-12 h-1 bg-cyber-red mb-10"></div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Skill 1 -->
+<div class="glass-panel rounded-cyber p-8 cyber-corner card-lift skill-card">
+<div class="flex items-center gap-4 mb-6">
+<div class="p-3 rounded-lg bg-white/5 border border-white/10 text-cyber-red">
+<span class="material-symbols-outlined">psychology</span>
+</div>
+<h3 class="font-label-md text-label-md text-white uppercase tracking-widest">Jaringan Neural</h3>
+</div>
+<div class="w-full bg-black/50 rounded-full h-2 mb-2 overflow-hidden border border-white/10">
+<div class="skill-bar bg-cyber-red h-2 rounded-full shadow-[0_0_10px_#FF0033]" style="--skill-width: 90%"></div>
+</div>
+<div class="text-right font-label-sm text-label-sm text-tertiary">90%</div>
+</div>
+<!-- Skill 2 -->
+<div class="glass-panel rounded-cyber p-8 cyber-corner card-lift skill-card">
+<div class="flex items-center gap-4 mb-6">
+<div class="p-3 rounded-lg bg-white/5 border border-white/10 text-cyber-red">
+<span class="material-symbols-outlined">design_services</span>
+</div>
+<h3 class="font-label-md text-label-md text-white uppercase tracking-widest">Desain UI/UX</h3>
+</div>
+<div class="w-full bg-black/50 rounded-full h-2 mb-2 overflow-hidden border border-white/10">
+<div class="skill-bar bg-cyber-red h-2 rounded-full shadow-[0_0_10px_#FF0033]" style="--skill-width: 85%"></div>
+</div>
+<div class="text-right font-label-sm text-label-sm text-tertiary">85%</div>
+</div>
+<!-- Skill 3 -->
+<div class="glass-panel rounded-cyber p-8 cyber-corner card-lift skill-card">
+<div class="flex items-center gap-4 mb-6">
+<div class="p-3 rounded-lg bg-white/5 border border-white/10 text-cyber-red">
+<span class="material-symbols-outlined">dns</span>
+</div>
+<h3 class="font-label-md text-label-md text-white uppercase tracking-widest">Sistem Backend</h3>
+</div>
+<div class="w-full bg-black/50 rounded-full h-2 mb-2 overflow-hidden border border-white/10">
+<div class="skill-bar bg-cyber-red h-2 rounded-full shadow-[0_0_10px_#FF0033]" style="--skill-width: 95%"></div>
+</div>
+<div class="text-right font-label-sm text-label-sm text-tertiary">95%</div>
+</div>
+</div>
+</section>
+<!-- 4. Proyek / Projects -->
+<section class="reveal py-margin-md" id="proyek">
+<h2 class="font-headline-md text-headline-md text-white mb-2">PROYEK</h2>
+<div class="w-12 h-1 bg-cyber-red mb-10"></div>
+<div class="space-y-8">
+<!-- Project 1 -->
+<div class="glass-panel rounded-cyber overflow-hidden scanline-hover group hover:shadow-[0_0_30px_rgba(255,0,51,0.3)]">
+<div class="flex flex-col md:flex-row">
+<div class="md:w-2/5 h-48 md:h-auto bg-black relative min-h-[200px] md:min-h-[280px]">
+<div class="bg-cover bg-center w-full h-full opacity-60 group-hover:opacity-100 transition-opacity duration-500" data-alt="A futuristic holographic interface dashboard displaying complex data streams, glowing crimson red and bright white against an obsidian dark background, high-tech academy aesthetic, minimalist yet detailed." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBJt1SHzWbyo5IdqlISt6URvbIdRXjCbRdF-2_N2usm2P2D7jqQaEt4EJjsWA6V7kxNZE_JGL2VcDD3cpbD0cq8dQ9Zer8A33KV05InGWxtnabZHgOebfeJGQK7hZfyCi599mZ18B3PXMRaIks7NSkTs70qRypZRJ6DAkKe3tP2cco7kI6r7MyCgzBk1ZE7YyTvcciQEqVAR8Cr3HXQxSSO6FtcOwuFAbNZLdObel1fCuEq6TpMI2ugWyVXGT1nhFXgpqJPBNS8Y9Y')"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-transparent to-[#121212] hidden md:block"></div>
+</div>
+<div class="md:w-3/5 p-6 md:p-8 flex flex-col justify-center">
+<h3 class="font-headline-md text-headline-md text-white mb-3">Website Bakesbangpol Tanjungpinang</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+                                Website resmi Badan Kesatuan Bangsa dan Politik Kota Tanjungpinang. Platform informasi publik yang menyediakan layanan administrasi, berita, dan regulasi pemerintahan daerah.
+                            </p>
+<div class="flex flex-wrap gap-2">
+<span class="font-label-sm text-label-sm px-3 py-1 bg-white/5 border border-white/10 text-secondary rounded uppercase tracking-widest">[PHP]</span>
+<span class="font-label-sm text-label-sm px-3 py-1 bg-white/5 border border-white/10 text-secondary rounded uppercase tracking-widest">[LARAVEL]</span>
+<span class="font-label-sm text-label-sm px-3 py-1 bg-white/5 border border-white/10 text-secondary rounded uppercase tracking-widest">[MYSQL]</span>
+<a href="https://bakesbangpol.tanjungpinangkota.go.id/" target="_blank" class="btn font-label-sm text-label-sm px-3 py-1 bg-cyber-red/20 border border-cyber-red/50 text-cyber-red rounded uppercase tracking-widest glow-red hover:bg-cyber-red hover:text-white">KUNJUNGI WEBSITE</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="glass-panel rounded-cyber overflow-hidden scanline-hover group hover:shadow-[0_0_30px_rgba(255,0,51,0.3)]">
+<div class="flex flex-col md:flex-row-reverse">
+<div class="md:w-2/5 h-48 md:h-auto bg-black relative min-h-[200px] md:min-h-[280px]">
+<div class="bg-cover bg-center w-full h-full opacity-60 group-hover:opacity-100 transition-opacity duration-500" data-alt="Abstract representation of a neural network core, pulsating with crimson light against deep black, geometric connections forming a complex web, high contrast, sleek and technical vibe." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDVlF_iqpUG3YUiD7DjOSQ7qrXhmCZfM4YxwYqbkLuEsIl-xf3yKLZfLZGrj7i-RWo9ki2f2fjFLzn2krwyvRp91V24lautu4p7y3A7AfCgH5th5qItZwSHSlZLm5IDuUyKn5aAuYIOTxZP0cKGrYZF8W9kxYnthiL3ZucyW_tFg2gYKZpKFvrjYQ7d6bCXGXq6uF8XUCPmH5ZldiKizL1Z_K1YkMDcTdA8wUzW9Eb4YTjyGlHpSFuuOaHrWXldwYlmbFBmYDcPU10')"></div>
+<div class="absolute inset-0 bg-gradient-to-l from-transparent to-[#121212] hidden md:block"></div>
+</div>
+<div class="md:w-3/5 p-6 md:p-8 flex flex-col justify-center">
+<h3 class="font-headline-md text-headline-md text-white mb-3">Aplikasi E-Commerce Modern</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+                                Platform jual-beli online dengan fitur real-time chat, payment gateway terintegrasi, dan sistem rekomendasi berbasis AI. Menangani transaksi hingga 10.000+ pengguna aktif per hari.
+                            </p>
+<div class="flex flex-wrap gap-2">
+<span class="font-label-sm text-label-sm px-3 py-1 bg-white/5 border border-white/10 text-secondary rounded uppercase tracking-widest">[REACT]</span>
+<span class="font-label-sm text-label-sm px-3 py-1 bg-white/5 border border-white/10 text-secondary rounded uppercase tracking-widest">[NODE.JS]</span>
+<span class="font-label-sm text-label-sm px-3 py-1 bg-white/5 border border-white/10 text-secondary rounded uppercase tracking-widest">[MONGODB]</span>
+<span class="font-label-sm text-label-sm px-3 py-1 bg-cyber-red/20 border border-cyber-red/50 text-cyber-red rounded uppercase tracking-widest">DEMO TERSEDIA</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Project 3 -->
+<div class="glass-panel rounded-cyber overflow-hidden scanline-hover group hover:shadow-[0_0_30px_rgba(255,0,51,0.3)]">
+<div class="flex flex-col md:flex-row">
+<div class="md:w-2/5 h-48 md:h-auto bg-black relative min-h-[200px] md:min-h-[280px]">
+<div class="bg-cover bg-center w-full h-full opacity-60 group-hover:opacity-100 transition-opacity duration-500" data-alt="A sleek, dark-mode terminal window floating in an empty void, displaying lines of glowing red code, subtle glassmorphism reflections, minimalist futuristic laboratory aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDrMVdUIo-Io44S9phjCv7C_J56pzzePZmUIzXw4XBGDVXhELi2xqLTVw09509ymGTUye9nIxyJqKB-4zV5Of0vAqsk0hp9zqBrekpCNdRK49AOsW1x2qZmFBJgU7sZ0upKxC_bfFYoms6xVIWiv5HGfOjxSSNy7kSTgEjjs8V_Vk9_ynX085crtxOr5ivSitB14MbobkKguCSEOdIK2Th8fHNXilc7xHK7PjD9PyiNg0oUJC7rE81HjvJ0lJwb9i8NzT-rG4hsCFY')"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-transparent to-[#121212] hidden md:block"></div>
+</div>
+<div class="md:w-3/5 p-6 md:p-8 flex flex-col justify-center">
+<h3 class="font-headline-md text-headline-md text-white mb-3">Dashboard Analytics Bisnis</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+                                Dashboard interaktif untuk visualisasi data bisnis real-time dengan chart dinamis, export report otomatis, dan integrasi multiple data source. Didesain untuk mendukung keputusan strategis perusahaan.
+                            </p>
+<div class="flex flex-wrap gap-2">
+<span class="font-label-sm text-label-sm px-3 py-1 bg-white/5 border border-white/10 text-secondary rounded uppercase tracking-widest">[VUE.JS]</span>
+<span class="font-label-sm text-label-sm px-3 py-1 bg-white/5 border border-white/10 text-secondary rounded uppercase tracking-widest">[PYTHON]</span>
+<span class="font-label-sm text-label-sm px-3 py-1 bg-white/5 border border-white/10 text-secondary rounded uppercase tracking-widest">[POSTGRESQL]</span>
+<span class="font-label-sm text-label-sm px-3 py-1 bg-white/5 border border-white/10 text-secondary rounded uppercase tracking-widest">[D3.JS]</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. Pengalaman / Experience -->
+<section class="reveal py-margin-md" id="pengalaman">
+<h2 class="font-headline-md text-headline-md text-white mb-2">PENGALAMAN</h2>
+<div class="w-12 h-1 bg-cyber-red mb-10"></div>
+<div class="relative border-l border-white/10 ml-4 md:ml-6 space-y-12">
+<!-- Timeline Item 1 -->
+<div class="relative pl-8 md:pl-12">
+<div class="absolute left-[-5px] top-1 w-2.5 h-2.5 rounded-full bg-cyber-red shadow-[0_0_10px_#FF0033]"></div>
+<div class="absolute left-[-1px] top-4 w-px h-full bg-gradient-to-b from-cyber-red to-transparent opacity-50"></div>
+<div class="glass-panel rounded-xl p-6 cyber-corner">
+<div class="flex flex-col md:flex-row md:items-center justify-between mb-2">
+<h3 class="font-headline-md text-headline-md text-white">Magang Web Developer</h3>
+<span class="font-label-sm text-label-sm text-cyber-red tracking-widest">2026</span>
+</div>
+<h4 class="font-label-md text-label-md text-tertiary mb-4">@ Dinas Komunikasi dan Informatika Tanjungpinang</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                            Berkontribusi dalam pengembangan website pemerintahan dan sistem informasi publik. Menangani maintenance, update konten, dan perbaikan bug pada portal resmi dinas.
+                        </p>
+</div>
+</div>
+<!-- Timeline Item 2 -->
+<div class="relative pl-8 md:pl-12">
+<div class="absolute left-[-5px] top-1 w-2.5 h-2.5 rounded-full bg-white/30 border border-white/50"></div>
+<div class="absolute left-[-1px] top-4 w-px h-full bg-gradient-to-b from-white/20 to-transparent opacity-50"></div>
+<div class="glass-panel rounded-xl p-6 opacity-80 hover:opacity-100 transition-opacity">
+<div class="flex flex-col md:flex-row md:items-center justify-between mb-2">
+<h3 class="font-headline-md text-headline-md text-white">Volunteer Panitia LDK</h3>
+<span class="font-label-sm text-label-sm text-secondary tracking-widest">2025</span>
+</div>
+<h4 class="font-label-md text-label-md text-tertiary mb-4">@ Latihan Dasar Kepemimpinan</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                            Berperan sebagai panitia dalam kegiatan Latihan Dasar Kepemimpinan mahasiswa. Bertanggung jawab dalam koordinasi acara, dokumentasi, dan manajemen peserta.
+                        </p>
+</div>
+</div>
+<!-- Timeline Item 3 -->
+<div class="relative pl-8 md:pl-12">
+<div class="absolute left-[-5px] top-1 w-2.5 h-2.5 rounded-full bg-white/30 border border-white/50"></div>
+<div class="glass-panel rounded-xl p-6 opacity-80 hover:opacity-100 transition-opacity">
+<div class="flex flex-col md:flex-row md:items-center justify-between mb-2">
+<h3 class="font-headline-md text-headline-md text-white">Event Organizer</h3>
+<span class="font-label-sm text-label-sm text-secondary tracking-widest">2024</span>
+</div>
+<h4 class="font-label-md text-label-md text-tertiary mb-4">@ Freelance</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                            Mengelola dan mengkoordinasikan berbagai acara kampus dan komunitas. Mulai dari perencanaan konsep, manajemen vendor, hingga eksekusi acara dengan tim.
+                        </p>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. Upcoming -->
+<section class="reveal py-margin-md" id="upcoming">
+<h2 class="font-headline-md text-headline-md text-white mb-2">UPCOMING</h2>
+<div class="w-12 h-1 bg-cyber-red mb-10"></div>
+<div class="glass-panel rounded-cyber p-10 text-center">
+<span class="material-symbols-outlined text-6xl text-cyber-red mb-4 inline-block">hourglass_empty</span>
+<h3 class="font-headline-md text-headline-md text-white mb-2">Segera Hadir</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto">
+                    Sertifikasi dan pencapaian baru sedang dalam proses. Stay tuned untuk update terbaru!
+                </p>
+</div>
+</section>
+<!-- 7. Kontak / Contact -->
+<section class="reveal py-margin-md mb-20" id="kontak">
+<div class="glass-panel rounded-cyber p-10 md:p-16 border-t-2 border-t-cyber-red">
+<div class="text-center mb-10">
+<h2 class="font-headline-lg text-headline-lg text-white mb-2">HUBUNGI SAYA</h2>
+<p class="font-body-md text-body-md text-secondary">Buka saluran aman untuk pertanyaan atau protokol kolaborasi.</p>
+</div>
+<form class="max-w-2xl mx-auto space-y-6">
+<div class="grid md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-tertiary uppercase tracking-widest">Nama</label>
+<input class="w-full bg-[#050505] border border-white/10 rounded-lg px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-cyber-red focus:shadow-[inset_0_0_10px_rgba(255,0,51,0.2)] font-mono transition-all" placeholder="Nama Anda" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-tertiary uppercase tracking-widest">Email</label>
+<input class="w-full bg-[#050505] border border-white/10 rounded-lg px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-cyber-red focus:shadow-[inset_0_0_10px_rgba(255,0,51,0.2)] font-mono transition-all" placeholder="email@domain.com" type="email"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-tertiary uppercase tracking-widest">Pesan</label>
+<textarea class="w-full bg-[#050505] border border-white/10 rounded-lg px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-cyber-red focus:shadow-[inset_0_0_10px_rgba(255,0,51,0.2)] font-mono transition-all resize-none" placeholder="Tulis pesan Anda di sini..." rows="4"></textarea>
+</div>
+<button class="btn w-full bg-cyber-red text-white font-label-md text-label-md px-8 py-4 rounded-lg flex justify-center items-center gap-2" type="button">
+<span class="">KIRIM PESAN</span>
+<span class="material-symbols-outlined text-sm">send</span>
+</button>
+</form>
+<div class="mt-12 pt-8 border-t border-white/10 flex justify-center gap-8">
+<a class="font-label-md text-label-md text-secondary hover:text-white hover:drop-shadow-[0_0_8px_white] transition-all flex items-center gap-2" href="#">
+<span class="material-symbols-outlined">code</span> GITHUB
+                    </a>
+<a class="font-label-md text-label-md text-secondary hover:text-white hover:drop-shadow-[0_0_8px_white] transition-all flex items-center gap-2" href="#">
+<span class="material-symbols-outlined">work</span> LINKEDIN
+                    </a>
+<a class="font-label-md text-label-md text-secondary hover:text-cyber-red hover:drop-shadow-[0_0_8px_#FF0033] transition-all flex items-center gap-2" href="#">
+<span class="material-symbols-outlined">terminal</span> TERMINAL
+                    </a>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 border-t border-white/5 bg-surface-container-lowest flex flex-col md:flex-row justify-between items-center px-margin-lg max-w-container-max mx-auto gap-gutter z-10 relative">
+<div class="font-label-md text-primary tracking-widest">
+            Tah Foyu.
+        </div>
+<div class="flex space-x-6">
+<a class="font-label-sm text-label-sm tracking-tight opacity-70 text-on-tertiary-container hover:text-primary transition-all duration-500 uppercase" href="#">TERMINAL</a>
+<a class="font-label-sm text-label-sm tracking-tight opacity-70 text-on-tertiary-container hover:text-primary transition-all duration-500 uppercase" href="#">ENCRYPTED_FEED</a>
+<a class="font-label-sm text-label-sm tracking-tight opacity-70 text-on-tertiary-container hover:text-primary transition-all duration-500 uppercase" href="#">UPLINK_STATUS</a>
+</div>
+<div class="font-label-sm text-label-sm tracking-tight opacity-70 text-tertiary">
+            © 2026 ARYA_PUTRA_SANTOSO.
+        </div>
+</footer>
+<script>
+        // Enhanced Animations & Interactions
+        console.log('🚀 Script started loading...');
+        
+        document.addEventListener("DOMContentLoaded", () => {
+            console.log('✅ DOM fully loaded');
+            
+            // Smooth Scroll Navigation
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+
+            // Active Nav Indicator
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('nav a.nav-link');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+            function updateActiveNav() {
+                const scrollY = window.scrollY + 100;
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    const sectionId = section.getAttribute('id');
+                    if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                        // Update desktop nav
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${sectionId}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                        // Update mobile nav
+                        mobileNavLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${sectionId}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }
+
+            window.addEventListener('scroll', updateActiveNav);
+            updateActiveNav();
+
+            // Scroll Reveal Animations
+            const observerOptions = { root: null, rootMargin: '0px', threshold: 0.15 };
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        if (entry.target.id === 'keahlian' || entry.target.id === 'skills') {
+                            setTimeout(() => {
+                                document.querySelectorAll('.skill-bar').forEach((bar, i) => {
+                                    setTimeout(() => bar.classList.add('animate'), i * 200);
+                                });
+                            }, 300);
+                        }
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+            // Navbar Auto-hide on Scroll
+            let lastScroll = 0;
+            const nav = document.querySelector('nav');
+            window.addEventListener('scroll', () => {
+                const currentScroll = window.scrollY;
+                if (currentScroll > lastScroll && currentScroll > 100) {
+                    nav.style.transform = 'translateY(-100%)';
+                    nav.style.transition = 'transform 0.3s ease-in-out';
+                } else {
+                    nav.style.transform = 'translateY(0)';
+                }
+                lastScroll = currentScroll;
+            });
+
+            // Trigger hero animation
+            setTimeout(() => {
+                const hero = document.getElementById('beranda') || document.getElementById('hero');
+                if (hero) hero.classList.add('active');
+            }, 100);
+
+            // Scroll to Top Button
+            const scrollToTopBtn = document.getElementById('scrollToTop');
+            
+            // Show/hide button based on scroll position
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    scrollToTopBtn.style.opacity = '1';
+                    scrollToTopBtn.style.pointerEvents = 'auto';
+                } else {
+                    scrollToTopBtn.style.opacity = '0';
+                    scrollToTopBtn.style.pointerEvents = 'none';
+                }
+            });
+
+            // Scroll to top when clicked
+            scrollToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            // Mobile Menu Toggle
+            console.log('🍔 Initializing mobile menu...');
+            
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            const mobileMenuClose = document.getElementById('mobileMenuClose');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+            console.log('Mobile Menu Elements:', {
+                toggle: !!mobileMenuToggle,
+                close: !!mobileMenuClose,
+                menu: !!mobileMenu,
+                linksCount: mobileNavLinks.length
+            });
+
+            if (mobileMenuToggle && mobileMenu && mobileMenuClose) {
+                console.log('✅ All elements found');
+                
+                // Open mobile menu
+                mobileMenuToggle.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    console.log('🎯 Opening menu...');
+                    
+                    // Remove hide classes, add show classes
+                    mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
+                    mobileMenu.classList.add('opacity-100', 'pointer-events-auto');
+                    mobileMenu.style.transform = 'translateX(0)';
+                    document.body.style.overflow = 'hidden';
+                    
+                    console.log('✅ Menu opened!');
+                });
+
+                // Close mobile menu
+                const closeMobileMenu = () => {
+                    console.log('❌ Closing menu...');
+                    
+                    mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+                    mobileMenu.classList.remove('opacity-100', 'pointer-events-auto');
+                    mobileMenu.style.transform = 'translateX(100%)';
+                    document.body.style.overflow = '';
+                };
+
+                mobileMenuClose.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    closeMobileMenu();
+                });
+
+                // Close menu when clicking on a link
+                mobileNavLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        console.log('🔗 Nav link clicked');
+                        setTimeout(closeMobileMenu, 300);
+                    });
+                });
+
+                // Close menu when clicking outside
+                mobileMenu.addEventListener('click', (e) => {
+                    if (e.target === mobileMenu) {
+                        closeMobileMenu();
+                    }
+                });
+            } else {
+                console.error('❌ Mobile menu elements not found!', {
+                    toggle: !!mobileMenuToggle,
+                    close: !!mobileMenuClose,
+                    menu: !!mobileMenu
+                });
+            }
+        });
+    </script>
+    <!-- External animations script -->
+    <script src="animations.js"></script>
+
+
+```</body></html>
